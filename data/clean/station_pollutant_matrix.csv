@@ -1,0 +1,8 @@
+station,PM2.5,PM10,NO2,SO2,CO,OZONE,NH3
+Arumbakkam,53.0,75.0,21.0,,,,3.0
+Kodungaiyur,50.0,64.0,13.0,,,30.0,2.0
+Manali Village,40.0,48.0,22.0,11.0,38.0,158.0,2.0
+"Manali, Chennai - CPCB",42.0,84.0,11.0,4.0,24.0,8.0,7.0
+Perungudi,31.0,,14.0,2.0,35.0,0.0,4.0
+Royapuram,37.0,,14.0,2.0,31.0,7.0,4.0
+"Velachery Res. Area, Chennai - CPCB",57.0,82.0,14.0,5.0,50.0,,14.0

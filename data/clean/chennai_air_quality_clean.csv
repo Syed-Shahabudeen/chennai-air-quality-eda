@@ -1,0 +1,46 @@
+city,station,latitude,longitude,reading_ts,pollutant,unit,value,value_min,value_max
+Chennai,Arumbakkam,13.0664,80.2112,2026-11-28 10:00:00,CO,mg/m3,,,
+Chennai,Arumbakkam,13.0664,80.2112,2026-11-28 10:00:00,NH3,ug/m3,3.0,3.0,3.0
+Chennai,Arumbakkam,13.0664,80.2112,2026-11-28 10:00:00,NO2,ug/m3,21.0,14.0,28.0
+Chennai,Arumbakkam,13.0664,80.2112,2026-11-28 10:00:00,OZONE,ug/m3,,,
+Chennai,Arumbakkam,13.0664,80.2112,2026-11-28 10:00:00,PM10,ug/m3,75.0,39.0,128.0
+Chennai,Arumbakkam,13.0664,80.2112,2026-11-28 10:00:00,PM2.5,ug/m3,53.0,27.0,115.0
+Chennai,Kodungaiyur,13.1278,80.2642,2026-11-28 10:00:00,NH3,ug/m3,2.0,2.0,2.0
+Chennai,Kodungaiyur,13.1278,80.2642,2026-11-28 10:00:00,NO2,ug/m3,13.0,11.0,15.0
+Chennai,Kodungaiyur,13.1278,80.2642,2026-11-28 10:00:00,OZONE,ug/m3,30.0,27.0,34.0
+Chennai,Kodungaiyur,13.1278,80.2642,2026-11-28 10:00:00,PM10,ug/m3,64.0,35.0,107.0
+Chennai,Kodungaiyur,13.1278,80.2642,2026-11-28 10:00:00,PM2.5,ug/m3,50.0,16.0,92.0
+Chennai,Manali Village,13.1662,80.2584,2026-11-28 10:00:00,CO,mg/m3,38.0,36.0,40.0
+Chennai,Manali Village,13.1662,80.2584,2026-11-28 10:00:00,NH3,ug/m3,2.0,1.0,2.0
+Chennai,Manali Village,13.1662,80.2584,2026-11-28 10:00:00,NO2,ug/m3,22.0,19.0,23.0
+Chennai,Manali Village,13.1662,80.2584,2026-11-28 10:00:00,OZONE,ug/m3,158.0,42.0,214.0
+Chennai,Manali Village,13.1662,80.2584,2026-11-28 10:00:00,PM10,ug/m3,48.0,7.0,79.0
+Chennai,Manali Village,13.1662,80.2584,2026-11-28 10:00:00,PM2.5,ug/m3,40.0,10.0,74.0
+Chennai,Manali Village,13.1662,80.2584,2026-11-28 10:00:00,SO2,ug/m3,11.0,10.0,13.0
+Chennai,"Manali, Chennai - CPCB",13.164544,80.26285,2026-11-28 10:00:00,CO,mg/m3,24.0,11.0,73.0
+Chennai,"Manali, Chennai - CPCB",13.164544,80.26285,2026-11-28 10:00:00,NH3,ug/m3,7.0,6.0,7.0
+Chennai,"Manali, Chennai - CPCB",13.164544,80.26285,2026-11-28 10:00:00,NO2,ug/m3,11.0,8.0,13.0
+Chennai,"Manali, Chennai - CPCB",13.164544,80.26285,2026-11-28 10:00:00,OZONE,ug/m3,8.0,8.0,8.0
+Chennai,"Manali, Chennai - CPCB",13.164544,80.26285,2026-11-28 10:00:00,PM10,ug/m3,84.0,29.0,123.0
+Chennai,"Manali, Chennai - CPCB",13.164544,80.26285,2026-11-28 10:00:00,PM2.5,ug/m3,42.0,29.0,66.0
+Chennai,"Manali, Chennai - CPCB",13.164544,80.26285,2026-11-28 10:00:00,SO2,ug/m3,4.0,4.0,5.0
+Chennai,Perungudi,12.9533,80.2357,2026-11-28 10:00:00,CO,mg/m3,35.0,33.0,41.0
+Chennai,Perungudi,12.9533,80.2357,2026-11-28 10:00:00,NH3,ug/m3,4.0,4.0,4.0
+Chennai,Perungudi,12.9533,80.2357,2026-11-28 10:00:00,NO2,ug/m3,14.0,12.0,15.0
+Chennai,Perungudi,12.9533,80.2357,2026-11-28 10:00:00,OZONE,ug/m3,0.0,0.0,0.0
+Chennai,Perungudi,12.9533,80.2357,2026-11-28 10:00:00,PM10,ug/m3,,,
+Chennai,Perungudi,12.9533,80.2357,2026-11-28 10:00:00,PM2.5,ug/m3,31.0,12.0,50.0
+Chennai,Perungudi,12.9533,80.2357,2026-11-28 10:00:00,SO2,ug/m3,2.0,1.0,3.0
+Chennai,Royapuram,13.1036,80.2909,2026-11-28 10:00:00,CO,mg/m3,31.0,28.0,33.0
+Chennai,Royapuram,13.1036,80.2909,2026-11-28 10:00:00,NH3,ug/m3,4.0,4.0,4.0
+Chennai,Royapuram,13.1036,80.2909,2026-11-28 10:00:00,NO2,ug/m3,14.0,13.0,15.0
+Chennai,Royapuram,13.1036,80.2909,2026-11-28 10:00:00,OZONE,ug/m3,7.0,5.0,8.0
+Chennai,Royapuram,13.1036,80.2909,2026-11-28 10:00:00,PM2.5,ug/m3,37.0,9.0,92.0
+Chennai,Royapuram,13.1036,80.2909,2026-11-28 10:00:00,SO2,ug/m3,2.0,1.0,3.0
+Chennai,"Velachery Res. Area, Chennai - CPCB",13.0052189,80.2398125,2026-11-28 10:00:00,CO,mg/m3,50.0,50.0,50.0
+Chennai,"Velachery Res. Area, Chennai - CPCB",13.0052189,80.2398125,2026-11-28 10:00:00,NH3,ug/m3,14.0,14.0,14.0
+Chennai,"Velachery Res. Area, Chennai - CPCB",13.0052189,80.2398125,2026-11-28 10:00:00,NO2,ug/m3,14.0,14.0,14.0
+Chennai,"Velachery Res. Area, Chennai - CPCB",13.0052189,80.2398125,2026-11-28 10:00:00,OZONE,ug/m3,,,
+Chennai,"Velachery Res. Area, Chennai - CPCB",13.0052189,80.2398125,2026-11-28 10:00:00,PM10,ug/m3,82.0,64.0,105.0
+Chennai,"Velachery Res. Area, Chennai - CPCB",13.0052189,80.2398125,2026-11-28 10:00:00,PM2.5,ug/m3,57.0,57.0,57.0
+Chennai,"Velachery Res. Area, Chennai - CPCB",13.0052189,80.2398125,2026-11-28 10:00:00,SO2,ug/m3,5.0,5.0,5.0

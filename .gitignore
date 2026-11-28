@@ -1,0 +1,15 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Notebook checkpoints
+.ipynb_checkpoints/
+
+# Secrets — never commit an API key
+.env
+.env.*
+
+# OS noise
+.DS_Store
+Thumbs.db
