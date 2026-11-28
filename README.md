@@ -1,119 +1,150 @@
-# Chennai air quality — a data analyst's first look at the CPCB network
+# Chennai air quality — two honest datasets, and what each one supports
 
-An honest, small analysis of one hour of real CPCB monitoring data for Chennai,
-built to answer a question a reviewer can check: *what does the public CPCB feed
-actually contain, and what can and cannot be concluded from it?*
+A data-analysis project about the thing most air-quality dashboards skip: **what the
+data can actually support**. It pairs a measured one-hour CPCB snapshot with a
+90-day modelled series, analyses each for what it can answer, and refuses the
+questions neither can.
 
-Everything numeric in this repository is computed from the 45 rows in
-`data/raw/`. Nothing is estimated, filled, or borrowed from a news article.
+> **Two datasets, two labels, no blending.** The CPCB snapshot is *measured* and
+> thin. The CAMS/Open-Meteo series is *modelled* and long. They are analysed
+> separately because averaging them together would produce a number that is neither.
+
+![Daily PM2.5, 90 days](analysis/figures/daily_pm25_90d.png)
+
+## The headline numbers
+
+| Question | Answer | From |
+| --- | --- | --- |
+| How often is the WHO 24-hour PM2.5 guideline exceeded? | **63 of 90 days (70%)** | 90-day series |
+| How much worse is November than October? | **+55%** (19.8 → 30.6 µg/m³ monthly means) | 90-day series |
+| How big is the day-to-day spread? | Daily means from **3.7 to 69.9 µg/m³** | 90-day series |
+| Is there a rush-hour peak? | **Shallow** — 18:00 peak, 05:00 trough, ~19% amplitude | 90-day series |
+| Are weekends cleaner? | **No** — 23.5 vs 23.4 µg/m³ | 90-day series |
+| Which station reports the highest measured PM2.5? | **Velachery Res. Area, 57 µg/m³** | CPCB snapshot |
+| How complete is the CPCB grid? | **41 of 49 station-pollutant cells** | CPCB snapshot |
+
+## Part 1 — measured: one hour of the CPCB network
+
+**Source:** CPCB via [data.gov.in](https://api.data.gov.in/resource/3b01bcb8-0b14-4abf-b6f2-c1bfd384ba69),
+`filters[city]=Chennai`, snapshot `28-11-2026 10:00:00`, 45 station-pollutant rows
+across 7 stations and 7 pollutants, one timestamp.
 
 ![PM2.5 by station](analysis/figures/pm25_by_station.png)
 
-## The data
+**Findings** (every number computed in `analysis/chennai_air_quality_eda.ipynb`):
 
-| Field | Value |
-| --- | --- |
-| Source | CPCB via [data.gov.in](https://api.data.gov.in/resource/3b01bcb8-0b14-4abf-b6f2-c1bfd384ba69), resource `3b01bcb8-0b14-4abf-b6f2-c1bfd384ba69` |
-| Filter | `filters[city]=Chennai` |
-| Snapshot timestamp | `28-11-2026 10:00:00` |
-| Fetched | 28 November 2026 |
-| Rows | 45 station-pollutant pairs |
-| Stations | 7 |
-| Pollutants | PM2.5, PM10, NO2, SO2, CO, OZONE, NH3 |
-| Distinct timestamps | **1** |
+1. **The grid is incomplete and unevenly so.** 41 of 49 cells are filled: 4 are
+   `NA` strings, 4 were never returned. PM2.5, NO2 and NH3 are complete; PM10, SO2,
+   CO and ozone are each missing at two stations. Any city average is therefore
+   computed over a different station set per pollutant.
+2. **Velachery Res. Area reports the highest PM2.5 (57 µg/m³) and CO (50).**
+   Perungudi reports the lowest PM2.5 at 31. The spread across one city in one hour
+   is 26 µg/m³.
+3. **Every reporting station is above the WHO 24-hour PM2.5 guideline of
+   15 µg/m³** (range 31–57). An hourly reading is not a daily average, so this is a
+   description of one hour, **not** an exceedance determination.
+4. **Manali (CPCB) has the highest PM10 (84); Manali Village the highest NO2 (22),
+   SO2 (11) and ozone (158).** Two stations ~4 km apart disagreeing on ozone by a
+   factor of twenty is the most suspicious number in the snapshot.
+5. **CO as published is unusable without a unit check.** Values of 24–50 are
+   implausible as mg/m³; the modelled series, published in µg/m³, shows typical CO
+   around 307 µg/m³, which supports the suspicion that CPCB's field is µg/m³ or
+   rescaled. CO is excluded from comparison until the unit is confirmed.
 
-The raw response is committed unchanged at
-`data/raw/chennai_cpcb_2026-11-28T10.json` so the analysis can be reproduced
-without an API key.
+**What one hour cannot do:** no diurnal cycle, no weekday effect, no trend, no
+seasonal statement. That is why Part 2 exists.
 
-## Method
+## Part 2 — modelled: 90 days, 2,160 hours
 
-1. `scripts/fetch_cpcb.py` — paginated pull from the CPCB resource. The API caps
-   `limit` at 10, so the script walks offsets until the reported total is reached.
-   It needs a key; the committed raw file means you do not need one to reproduce
-   the analysis.
-2. `scripts/clean.py` — coerce `min_value` / `max_value` / `avg_value` from strings
-   to numbers (the API uses `"NA"`), attach a unit per pollutant, normalise station
-   names, and pivot to a station × pollutant matrix.
-3. `analysis/chennai_air_quality_eda.ipynb` — coverage, per-pollutant summary,
-   three figures, findings. Executed end to end; outputs are stored in the
-   notebook.
+**Source:** [Open-Meteo Air Quality API](https://open-meteo.com/en/docs/air-quality-api)
+serving **CAMS** data at 13.0827 N, 80.2707 E, hourly, 31 Aug – 28 Nov 2026, no
+gaps. This is **reanalysis, not a measurement** — it is not a station, and it is
+not calibrated against one here.
 
-```bash
-python -m venv .venv
-.venv\Scripts\activate          # Windows;  source .venv/bin/activate elsewhere
-pip install -r requirements.txt
+![Diurnal profile](analysis/figures/diurnal_profile.png)
 
-python scripts/clean.py
-jupyter lab analysis/chennai_air_quality_eda.ipynb
-```
+**Findings** (computed in `analysis/chennai_90_day_series.ipynb`):
 
-## Findings
+1. **70% of days exceed the WHO 24-hour PM2.5 guideline.** 63 of 90 daily means are
+   above 15 µg/m³, 32 above 25. Period mean 23.4, cleanest day 3.7, worst day 69.9
+   (19 November).
+2. **November is materially worse than the two months before it** — monthly means
+   20.9 (Sep), 19.8 (Oct), 30.6 (Nov): a 55% rise into November. Consistent with
+   the onset of the northeast monsoon, but this dataset cannot attribute a cause.
+3. **The day is shallowly structured, not sharply bimodal.** Mean profile peaks at
+   18:00 (25.5) and bottoms at 05:00 (21.4) — only ~19% of the daily mean — with a
+   wide interquartile band at every hour.
+4. **Weekends are indistinguishable from weekdays** (23.5 vs 23.4, +0.4%), which
+   argues against commuting being the dominant driver in this series.
+5. **PM2.5 dominates the particulate load:** PM2.5/PM10 averages 0.79, so most mass
+   is in the fine fraction that carries the health burden.
+6. **PM2.5 and PM10 move together (r = 0.98); ozone and NO2 only weakly oppose
+   (r = −0.28)** — the direction photochemistry predicts, but not evidence of a
+   titration regime at this resolution.
 
-**1. The grid is incomplete, and unevenly so.**
-41 of 49 station-pollutant cells have a value. The 8 empty cells come from 4 `NA`
-strings plus 4 pairs the API never returned. PM2.5, NO2 and NH3 are complete across
-all seven stations; PM10, SO2, CO and ozone are each missing at two. Any
-"city average" is therefore computed over different station sets per pollutant —
-a detail that quietly invalidates most comparisons built on this feed.
+**What 90 modelled days cannot do:** resolve a street, stand in for a monitor, or
+support an annual or multi-season claim. September–November is one season.
 
-**2. Velachery Res. Area reports the highest PM2.5 and CO in this hour.**
-PM2.5 = 57 µg/m³ and CO = 50 (units unverified, see finding 5). Perungudi reports
-the lowest PM2.5 at 31 µg/m³. The spread across one city at one moment is
-26 µg/m³.
+## Why both
 
-**3. Every reporting station sits above the WHO 24-hour PM2.5 guideline of
-15 µg/m³** (range 31-57). This is a single hourly reading compared with a 24-hour
-benchmark: it is a description of one hour, **not** an exceedance determination.
-An hourly value cannot establish a daily average, and this repository does not
-claim one.
+| | CPCB snapshot | CAMS series |
+| --- | --- | --- |
+| Real measurements | **Yes** | No — reanalysis |
+| Spatial detail | 7 named stations | one grid point |
+| Time depth | 1 hour | 2,160 hours |
+| Supports | cross-station comparison, data gaps, unit checks | daily means, diurnal shape, month-to-month change |
+| Cannot support | anything temporal | anything about a specific station |
 
-**4. Manali (CPCB) has the highest PM10 at 84 µg/m³; Manali Village the highest
-NO2 (22), SO2 (11) and ozone (158).** The two Manali stations are roughly 4 km
-apart, which makes their ozone disagreement (158 vs 8 in the same hour) the most
-suspicious number in the snapshot.
-
-**5. CO as published is not usable without a unit check.** Values of 24-50 are
-implausible as mg/m³ for ambient Chennai and consistent with µg/m³ or a rescaled
-field. CPCB documents CO in mg/m³ for some feeds. Until the unit is confirmed
-against the source documentation, CO is excluded from comparison — the alternative
-is a number that looks authoritative and is wrong.
-
-**6. There is no trend here, and none is claimed.** One timestamp means no diurnal
-cycle, no weekday effect, no seasonal statement.
-
-## What is missing, and why it matters
-
-| Gap | Consequence |
-| --- | --- |
-| One hour only | No temporal analysis at all |
-| No station metadata (land use, height, instrument) | Inter-station differences cannot be attributed |
-| No quality flags | `NA` and `0` have to be treated as missing and anomalous by judgement |
-| No AQI computed | AQI needs a complete grid and a verified CO unit; computing it here would be invention |
-| Historical series not included | CPCB supports date filters and OpenAQ v3 needs a key; the pipeline is written so a history can be dropped in |
+The professional habit being demonstrated is choosing the dataset that fits the
+question, and saying which one a number came from.
 
 ## Repository layout
 
 ```
-data/raw/       CPCB response, committed as received
+data/raw/       both source responses, committed as received (see data/README.md)
 data/clean/     tidy long table + station x pollutant matrix
-scripts/        fetch and clean pipeline
-analysis/       executed notebook + figures
+scripts/        fetch_cpcb.py, fetch_history.py, clean.py
+analysis/       two executed notebooks + figures
 ```
 
-## Reproducing
+## Run it
 
 ```bash
-python scripts/clean.py                               # rebuilds data/clean
-python -m nbconvert --execute analysis/*.ipynb        # re-runs the notebook
+python -m venv .venv
+.venv\Scripts\activate            # Windows;  source .venv/bin/activate elsewhere
+pip install -r requirements.txt
+
+python scripts/clean.py
+jupyter lab analysis/
 ```
 
-## Citation
+## Data licences and attribution
 
-Central Pollution Control Board, continuous ambient air quality monitoring data,
-city of Chennai, snapshot `28-11-2026 10:00:00`, retrieved 28 November 2026 via
-data.gov.in.
+Full statements in **[data/README.md](data/README.md)**.
+
+- CPCB data: **GODL-India** — redistribution permitted with provider, source and
+  licence attributed; the attribution statement is published in `data/README.md`.
+- Open-Meteo/CAMS data: **CC BY 4.0**, with the required credit and a note that
+  columns were renamed and aggregated. Their free tier is non-commercial.
+
+## Limitations, stated plainly
+
+- One hour of station data is thin; that is a limitation of the public feed, not a
+  choice, and the notebook says so rather than padding it.
+- The 90-day series is modelled and unvalidated against Chennai monitors here. It
+  supports statements about shape and spread, not about actual concentrations at an
+  address.
+- No meteorology (wind, mixing height, rainfall) is included, so November's rise is
+  described, not explained.
+- No AQI is computed. Doing so from a partial grid with an unverified CO unit would
+  be invention.
+
+## Next step that would change the conclusion
+
+Co-locate a low-cost sensor with a CPCB monitor for two weeks and fit a calibration
+curve. That single step is what would let this repository say something about
+*measured* concentrations over time instead of modelling them.
 
 ## Licence
 
-MIT.
+MIT (code). Data remains under the licences above.
